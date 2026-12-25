@@ -81,8 +81,8 @@ function gunlereOzetle(saatlik) {
   }));
 }
 
-// Her gün için tabloya bir satır ekler
-function tabloyuYaz(gunler) {
+// Her gün için tabloya bir satır ekler, en benzer günü vurgular
+function tabloyuYaz(gunler, bugun, enBenzerGun) {
   const govde = document.getElementById("satirlar");
 
   for (const gun of gunler) {
@@ -93,6 +93,12 @@ function tabloyuYaz(gunler) {
     satir.insertCell().textContent = gun.yagis.toFixed(1);
     satir.insertCell().textContent = gun.ruzgar.toFixed(1);
     satir.insertCell().textContent = gun.bulut.toFixed(0);
+    satir.insertCell().textContent =
+      gun === bugun ? "bugün" : yuzdeYaz(benzerlikHesapla(bugun, gun));
+
+    if (gun === enBenzerGun) {
+      satir.classList.add("en-benzer"); // görünümü style.css'te
+    }
   }
 }
 
@@ -103,9 +109,14 @@ async function basla() {
     const veri = await veriyiGetir();
     console.log(veri); // ham veriyi tarayıcının konsolunda görmek için
     const gunler = gunlereOzetle(veri.hourly);
-    tabloyuYaz(gunler);
+    const bugun = gunler[gunler.length - 1]; // son satır bugün
+    const oncekiGunler = gunler.slice(0, -1); // sonuncu hariç hepsi
+
+    const enBenzer = enBenzerGunuBul(bugun, oncekiGunler);
+    tabloyuYaz(gunler, bugun, enBenzer.gun);
     durum.textContent =
-      veri.hourly.time.length + " saatlik veri " + gunler.length + " güne özetlendi.";
+      "Bugün en çok " + gunAdi(enBenzer.gun.tarih) + " gününe benziyor (" +
+      yuzdeYaz(enBenzer.benzerlik) + ").";
   } catch (hata) {
     console.error(hata);
     durum.textContent = "Veri alınamadı: " + hata.message;

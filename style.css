@@ -23,6 +23,13 @@ td:first-child {
   text-align: left;
 }
 
+/* Bugüne en çok benzeyen gün */
+.en-benzer {
+  background: #fff3c4;
+  color: #222;
+  font-weight: bold;
+}
+
 footer {
   margin-top: 2rem;
   font-size: 0.9rem;

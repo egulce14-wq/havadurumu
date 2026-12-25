@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bugün hangi güne benziyor?</title>
   <link rel="stylesheet" href="style.css">
-  <!-- defer: önce sayfa okunsun, app.js ondan sonra çalışsın -->
+  <!-- defer: önce sayfa okunsun, sonra bu dosyalar sırayla çalışsın -->
+  <script src="hesap.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -22,6 +23,7 @@
         <th>Yağış (mm)</th>
         <th>Rüzgâr (km/s)</th>
         <th>Bulut (%)</th>
+        <th>Benzerlik</th>
       </tr>
     </thead>
     <tbody id="satirlar"></tbody>
