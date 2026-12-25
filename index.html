@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bugün hangi güne benziyor?</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- defer: önce sayfa okunsun, app.js ondan sonra çalışsın -->
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <h1>Antalya: son 10 gün ve bugün</h1>
+
+  <!-- app.js bu iki yeri id'leriyle bulup dolduracak -->
+  <p id="durum">Veri yükleniyor…</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Gün</th>
+        <th>Saat</th>
+        <th>Hissedilen (°C)</th>
+        <th>Yağış (mm)</th>
+        <th>Rüzgâr (km/s)</th>
+        <th>Bulut (%)</th>
+      </tr>
+    </thead>
+    <tbody id="satirlar"></tbody>
+  </table>
+
+  <footer>
+    Hava verisi: <a href="https://open-meteo.com/">Open-Meteo</a>
+    (<a href="https://creativecommons.org/licenses/by/4.0/deed.tr">CC BY 4.0</a>)
+  </footer>
+</body>
+</html>
